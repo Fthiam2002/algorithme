@@ -1,0 +1,48 @@
+ 
+Algorithme AnalysePhrase
+Variables
+    phrase : Caractère
+    longueur, mots, voyelles, i : Entier
+    car : Caractère
+
+Début
+    // Initialisation des compteurs
+    longueur ← 0
+    mots ← 0
+    voyelles ← 0
+    i ← 0
+    
+    // Saisie de la phrase (terminée par un point)
+    Écrire("Entrez une phrase terminée par un point : ")
+    Lire(phrase)
+    
+    // Traitement caractère par caractère
+    Répéter
+        car ← phrase[i]  // Récupération du caractère à la position i
+        
+        // Comptage de la longueur (tous les caractères sauf le point final)
+        Si car ≠ '.' Alors
+            longueur ← longueur + 1
+        FinSi
+        
+        // Détection des voyelles (insensible à la casse)
+        Si car = 'a' OU car = 'e' OU car = 'i' OU car = 'o' OU car = 'u' OU 
+           car = 'A' OU car = 'E' OU car = 'I' OU car = 'O' OU car = 'U' Alors
+            voyelles ← voyelles + 1
+        FinSi
+        
+        // Détection des mots (espace suivi d'un non-espace)
+        // OU début de phrase (premier mot)
+        Si (car = ' ' ET phrase[i+1] ≠ ' ' ET phrase[i+1] ≠ '.') 
+           OU (i = 0 ET phrase[0] ≠ ' ') Alors
+            mots ← mots + 1
+        FinSi
+        
+        i ← i + 1
+    Jusqu'à car = '.'  // Arrêt au point
+    
+    // Affichage des résultats
+    Écrire("Longueur de la phrase : ", longueur)
+    Écrire("Nombre de mots : ", mots)
+    Écrire("Nombre de voyelles : ", voyelles)
+Fin
